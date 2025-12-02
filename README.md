@@ -32,22 +32,22 @@ graph TD
     User((Sector Service)) -->|gRPC Request| API[NovaMind Gateway]
     
     subgraph "The Visual Cortex (Vision)"
-        API -->|Image Frame| ResNet[ResNet-50 (Waste/Weeds)]
-        API -->|Satellite Tile| SegFormer[SegFormer (Forest Cover)]
+        API -->|Image Frame| ResNet["ResNet-50 (Waste/Weeds)"]
+        API -->|Satellite Tile| SegFormer["SegFormer (Forest Cover)"]
     end
 
     subgraph "The Auditory Cortex (Sound)"
-        API -->|Audio Clip| BirdNET[BirdNET (Species ID)]
-        API -->|Machine Hum| Anomaly[Autoencoder (Predictive Maint)]
+        API -->|Audio Clip| BirdNET["BirdNET (Species ID)"]
+        API -->|Machine Hum| Anomaly["Autoencoder (Predictive Maint)"]
     end
 
     subgraph "The Frontal Cortex (Logic)"
-        API -->|Text Prompt| LLM[Mistral-7B (Circular Advisor)]
-        API -->|Time Series| XGBoost[XGBoost (Energy/Price Forecast)]
+        API -->|Text Prompt| LLM["Mistral-7B (Circular Advisor)"]
+        API -->|Time Series| XGBoost["XGBoost (Energy/Price Forecast)"]
     end
 
     subgraph "Model Registry"
-        ResNet -.->|Fetch Weights| S3[(Model Storage)]
+        ResNet -.->|Fetch Weights| S3[("Model Storage")]
         LLM -.->|Fetch Weights| S3
     end
 ```
